@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Happy bithday, Areesha! 🌙✨</title>
+
+  <style>
+    body{
+      text-align:center;
+      font-family: "Poppins", Arial, sans-serif;
+      background:#000000; /* black background */
+      padding-top:60px;
+      color:#fff;
+      overflow-x:hidden;
+      position: relative;
+    }
+    h1{
+      color:#ffd6f6; 
+      font-size:40px;
+      text-shadow: 0 0 10px #ff6faf;
+    }
+    p{font-size:20px; width:80%; margin:auto;}
+    .eid-box{
+      margin-top:40px;
+      background:#1a001a;
+      padding:20px;
+      border-radius:20px;
+      width:70%;
+      margin-left:auto;
+      margin-right:auto;
+      box-shadow:0 0 15px #ffb6da;
+      color:#ffe6fa;
+    }
+
+    #surpriseBtn{
+      margin-top:30px;
+      background:#ff6faf;
+      color:white;
+      border:none;
+      padding:15px 25px;
+      border-radius:30px;
+      font-size:20px;
+      cursor:pointer;
+      box-shadow:0 0 10px #ffb6da;
+      transition:0.3s;
+    }
+    #surpriseBtn:hover{
+      transform:scale(1.05);
+      background:#ff4f9a;
+    }
+
+    /* Moon & Stars */
+    #moon{
+      width:160px;
+      margin-top:20px;
+      filter: brightness(1.2);
+      transition:1s;
+    }
+    #starsContainer{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:5;
+    }
+    .star{
+      position:absolute;
+      width:6px;
+      height:6px;
+      background:#fff8c0;
+      border-radius:50%;
+      opacity:0;
+      animation: twinkle 1.5s infinite alternate;
+    }
+    @keyframes twinkle{
+      0%{opacity:0.2; transform:scale(1);}
+      100%{opacity:1; transform:scale(1.5);}
+    }
+
+    /* Uploaded Image */
+    #specialImg{
+      width:140px;
+      border-radius:50%;
+      margin-top:20px;
+      box-shadow:0 0 15px #ffd6f6;
+      transition:1s;
+      position: relative;
+      z-index: 10;
+      animation: floatImg 3s ease-in-out infinite;
+    }
+    @keyframes floatImg{
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<img id="moon" src="/y/cutemoon.png">
+
+
+<!-- Uploaded Image -->
+<img id="specialImg" src="https://i.supaimg.com/66489265-7012-474d-b4fa-010b1b23d4f5/1ab6b617-d14f-4a81-a4bb-0b940761513e.jpg">
+
+<!-- stars container -->
+<div id="starsContainer"></div>
+
+<h1>Happy bithday, Areesha! 🌙✨</h1>
+<p id="sherText"></p>
+
+<button id="surpriseBtn" onclick="startMagic()">Tap for Surprise 💝</button>
+
+<div id="scrollingText">
+  🥀 <b>“Happy Birthday Areesha! Tum woh dost ho jo har waqt mujhe samajhti aur sahara deti ho.
+ Tumhari wajah se meri zindagi mein roshni, guidance aur bohot saari positivity aati hai.
+Allah tumhari zindagi ko khushiyon, sukoon aur kamyabi se bhar de — Ameen. 🎉💛✨</b> 💕
+
+</div>
+
+<div class="eid-box">
+  <h2>Happy bithday Pyari Dost 💞</h2> <p><b>Happy birthday</b><br>
+​آپ ہمارے دل میں رہتے ہیں ۔<br>
+اس لئے ہر بات آپ سے کہتے ہیں ۔<br>
+...🥰🦋😍...<br>
+کوئی آپ کو مبارک کہے یا نہ کہے<br>
+لیکن ہم سب سے آخر میں آپ کو<br>
+...❤️💕🥀...<br>
+...​Happy Birthday کہتے ہیں 🎉💗✨<br>
+<br>
+
+  </p>
+</div>
+<script>
+function startMagic(){
+  // Moon glow
+  document.getElementById("moon").style.filter = "brightness(1.9) drop-shadow(0 0 25px #fff8c0)";
+
+  // Image glow
+  document.getElementById("specialImg").style.boxShadow = "0 0 25px #ffd6f6";
+
+  // Generate new falling 🌹 🥀  emojis on each click
+  const starsContainer = document.getElementById("starsContainer");
+  for(let i=0; i<20; i++){
+    const star = document.createElement("div");
+    star.style.position = "absolute";
+    star.style.top = "-10vh"; // start from top
+    star.style.left = Math.random()*95 + "vw";
+    star.style.fontSize = (15 + Math.random()*15) + "px";
+    star.style.opacity = 1;
+    star.innerHTML = "🌹 🥀 ";
+    star.style.animation = `fallStar ${3 + Math.random()*2}s linear forwards`;
+    starsContainer.appendChild(star);
+
+    // Remove star after it falls
+    setTimeout(()=> star.remove(), 5000);
+  }
+}
+</script>
+<style>
+#surpriseBtn{
+  margin-top:30px;
+  background:#7b2cbf; /* purple color */
+  color:white;
+  border:none;
+  padding:15px 25px;
+  border-radius:30px;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 10px #9d4edd; /* purple glow */
+  transition:0.3s;
+}
+#surpriseBtn:hover{
+  transform:scale(1.05);
+  background:#9d4edd; /* lighter purple on hover */
+}
+@keyframes fallStar {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+</style>
+</body>
+</html>
